@@ -4,6 +4,7 @@ Comprehensive Backend API Testing for FinanceManager Pro
 Tests all major API endpoints with the provided test credentials
 """
 
+import os
 import requests
 import sys
 import json
@@ -11,7 +12,8 @@ from datetime import datetime, timedelta
 from typing import Dict, Any, Optional
 
 class FinanceManagerAPITester:
-    def __init__(self, base_url: str = "https://financepro-sme.preview.emergentagent.com/api"):
+    def __init__(self, base_url: Optional[str] = None):
+        base_url = base_url or os.environ.get("FM_API_URL", "http://localhost:8001/api")
         self.base_url = base_url
         self.token = None
         self.user_id = None
@@ -72,8 +74,13 @@ class FinanceManagerAPITester:
         success, data = self.make_request('GET', '')
         return self.log_result("Health Check", success, f"Response: {data.get('message', 'No message')}")
 
-    def test_login(self, email: str = "admin@test.fr", password: str = "test123456"):
+    def test_login(self, email: Optional[str] = None, password: Optional[str] = None):
         """Test user login"""
+        email = email or os.environ.get("FM_TEST_EMAIL")
+        password = password or os.environ.get("FM_TEST_PASSWORD")
+        if not email or not password:
+            print("❌ Définis FM_TEST_EMAIL et FM_TEST_PASSWORD avant de lancer les tests.")
+            return False
         login_data = {"email": email, "password": password}
         success, data = self.make_request('POST', 'auth/login', login_data)
         

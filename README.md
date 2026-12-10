@@ -28,12 +28,17 @@ Le script affiche le résultat de chaque test et un bilan final (tests réussis 
 
 ## 🚀 Lancer les tests
 
+Les identifiants ne sont pas écrits dans le code : le script les lit dans des variables d'environnement.
+
 ```bash
 pip install requests
+export FM_API_URL="http://localhost:8001/api"   # URL de l'API (valeur par défaut)
+export FM_TEST_EMAIL="ton-compte-de-test@exemple.fr"
+export FM_TEST_PASSWORD="ton-mot-de-passe-de-test"
 python backend_test.py
 ```
 
-L'URL de l'API se règle dans le constructeur de `FinanceManagerAPITester`.
+Sous Windows (PowerShell), remplace `export NOM="valeur"` par `$env:NOM="valeur"`.
 
 ## 👩‍💻 Auteure
 
